@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Phycartist - Professional Mental Health Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/professional.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <i class="fas fa-brain"></i>
+        <span>AI Phycartist</span>
+        <span class="version">Pro</span>
+      </div>
+      <nav class="nav-menu">
+        <a href="#dashboard" class="nav-link active">Dashboard</a>
+        <a href="#analytics" class="nav-link">Analytics</a>
+        <a href="#settings" class="nav-link">Settings</a>
+      </nav>
+      <div class="user-section">
+        <div class="status-indicator">
+          <i class="fas fa-circle"></i>
+          <span>System Online</span>
+        </div>
+        <div class="user-profile">
+          <span id="userEmail">Dr. Professional</span>
+          <button onclick="logout()" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3>Quick Actions</h3>
+        <button class="action-btn" onclick="startNewSession()">
+          <i class="fas fa-plus"></i>
+          New Session
+        </button>
+        <button class="action-btn" onclick="toggleLanguage()">
+          <i class="fas fa-language"></i>
+          <span id="langToggle">Tamil Mode</span>
+        </button>
+      </div>
+      
+      <div class="sidebar-section">
+        <h3>Session History</h3>
+        <div class="session-list" id="sessionHistory">
+          <div class="session-item">
+            <div class="session-time">Today, 2:30 PM</div>
+            <div class="session-summary">Moderate anxiety discussion</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Crisis Alerts</h3>
+        <div class="crisis-monitor" id="crisisMonitor">
+          <div class="crisis-status safe">
+            <i class="fas fa-shield-check"></i>
+            <span>No Active Alerts</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard">
+      <!-- Chat Interface -->
+      <section class="chat-section">
+        <div class="chat-header">
+          <div class="chat-info">
+            <h2>Mental Health Assessment</h2>
+            <p>Professional AI-powered psychological evaluation</p>
+          </div>
+          <div class="chat-controls">
+            <button class="control-btn" onclick="toggleVoice()" id="voiceBtn">
+              <i class="fas fa-microphone"></i>
+            </button>
+            <button class="control-btn" onclick="exportSession()">
+              <i class="fas fa-download"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="messages-container" id="messagesContainer">
+          <div class="message assistant">
+            <div class="message-avatar">
+              <i class="fas fa-robot"></i>
+            </div>
+            <div class="message-content">
+              <div class="message-text">
+                Welcome to AI Phycartist Professional. I'm here to provide comprehensive mental health assessment and support. Please share your thoughts, feelings, or concerns. You can communicate in English or Tamil.
+              </div>
+              <div class="message-meta">
+                <span class="timestamp">System initialized</span>
+                <span class="confidence">Confidence: 100%</span>
+                <button class="speak-btn" onclick="speakMessage(this)" title="Listen to message">
+                  <i class="fas fa-volume-up"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-section">
+          <div class="input-container">
+            <div class="voice-indicator" id="voiceIndicator">
+              <div class="voice-status">Ready to listen</div>
+              <div class="voice-wave"></div>
+            </div>
+            <input 
+              type="text" 
+              class="message-input" 
+              id="messageInput" 
+              placeholder="Share your thoughts or speak using the microphone..."
+            >
+            <button class="send-btn" onclick="sendMessage()">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analysis Panel -->
+      <section class="analysis-section">
+        <div class="analysis-header">
+          <h3>Real-time Analysis</h3>
+          <div class="analysis-mode" id="analysisMode">English Mode</div>
+        </div>
+
+        <div class="analysis-cards">
+          <!-- Sentiment Card -->
+          <div class="analysis-card">
+            <div class="card-header">
+              <i class="fas fa-heart"></i>
+              <span>Sentiment Analysis</span>
+            </div>
+            <div class="card-content">
+              <div class="metric-display" id="sentimentDisplay">
+                <div class="metric-value">--</div>
+                <div class="metric-label">Awaiting Input</div>
+              </div>
+              <div class="confidence-bar">
+                <div class="confidence-fill" id="sentimentConfidence"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Emotion Card -->
+          <div class="analysis-card">
+            <div class="card-header">
+              <i class="fas fa-smile"></i>
+              <span>Emotion Detection</span>
+            </div>
+            <div class="card-content">
+              <div class="metric-display" id="emotionDisplay">
+                <div class="metric-value">--</div>
+                <div class="metric-label">Awaiting Input</div>
+              </div>
+              <div class="emotion-breakdown" id="emotionBreakdown"></div>
+            </div>
+          </div>
+
+          <!-- Severity Card -->
+          <div class="analysis-card">
+            <div class="card-header">
+              <i class="fas fa-exclamation-triangle"></i>
+              <span>Severity Assessment</span>
+            </div>
+            <div class="card-content">
+              <div class="severity-gauge" id="severityGauge">
+                <div class="gauge-fill"></div>
+                <div class="gauge-value">0%</div>
+              </div>
+              <div class="severity-label" id="severityLabel">Normal</div>
+            </div>
+          </div>
+
+          <!-- Translation Card -->
+          <div class="analysis-card" id="translationCard" style="display: none;">
+            <div class="card-header">
+              <i class="fas fa-language"></i>
+              <span>Translation</span>
+            </div>
+            <div class="card-content">
+              <div class="translation-display" id="translationDisplay">
+                <div class="original-text"></div>
+                <div class="translated-text"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="recommendations-section">
+          <h4>Clinical Recommendations</h4>
+          <div class="recommendations-list" id="recommendationsList">
+            <div class="recommendation-placeholder">
+              Start a conversation to receive personalized mental health recommendations
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Crisis Alert Modal -->
+  <div id="crisisModal" class="modal crisis-modal">
+    <div class="modal-content">
+      <div class="crisis-header">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h3>Crisis Alert Detected</h3>
+      </div>
+      <div class="crisis-content">
+        <p>The system has detected potential crisis indicators in the conversation.</p>
+        <div class="crisis-actions">
+          <button class="crisis-btn emergency" onclick="handleEmergency()">
+            <i class="fas fa-phone"></i>
+            Emergency Services
+          </button>
+          <button class="crisis-btn hotline" onclick="showHotlines()">
+            <i class="fas fa-headset"></i>
+            Crisis Hotline
+          </button>
+          <button class="crisis-btn acknowledge" onclick="acknowledgeCrisis()">
+            <i class="fas fa-check"></i>
+            Acknowledge
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/professional-app.js"></script>
+</body>
+</html>

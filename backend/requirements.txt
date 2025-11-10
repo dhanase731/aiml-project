@@ -1,0 +1,16 @@
+flask
+flask-cors
+flask-limiter
+pysentimiento
+googletrans==4.0.0rc1
+transformers
+torch
+sentencepiece
+protobuf
+bleach
+joblib
+pyttsx3
+gtts
+twilio
+pydub
+Werkzeug

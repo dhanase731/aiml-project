@@ -1,0 +1,132 @@
+2025-09-28 10:18:16,199 - ai_phycartist - INFO - Optional env var not set: TWILIO_ACCOUNT_SID
+2025-09-28 10:18:16,200 - ai_phycartist - INFO - Optional env var not set: TWILIO_AUTH_TOKEN
+2025-09-28 10:18:16,200 - ai_phycartist - INFO - Optional env var not set: TWILIO_FROM_PHONE
+2025-09-28 10:18:16,200 - ai_phycartist - INFO - Optional env var not set: SECRET_KEY
+2025-09-28 10:18:16,200 - ai_phycartist - INFO - Optional env var not set: API_KEY
+2025-09-28 10:18:19,773 - ai_phycartist - INFO - Loaded transformer pipeline distilbert-base-uncased-finetuned-sst-2-english
+2025-09-28 10:18:19,773 - ai_phycartist - INFO - Model load attempt at startup completed.
+2025-09-28 10:18:19,774 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-28 10:21:02,541 - ai_phycartist - INFO - Optional env var not set: TWILIO_ACCOUNT_SID
+2025-09-28 10:21:02,541 - ai_phycartist - INFO - Optional env var not set: TWILIO_AUTH_TOKEN
+2025-09-28 10:21:02,541 - ai_phycartist - INFO - Optional env var not set: TWILIO_FROM_PHONE
+2025-09-28 10:21:02,541 - ai_phycartist - INFO - Optional env var not set: SECRET_KEY
+2025-09-28 10:21:02,541 - ai_phycartist - INFO - Optional env var not set: API_KEY
+2025-09-28 10:21:05,853 - ai_phycartist - INFO - Loaded transformer pipeline distilbert-base-uncased-finetuned-sst-2-english
+2025-09-28 10:21:05,853 - ai_phycartist - INFO - Model load attempt at startup completed.
+2025-09-28 10:21:05,853 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-28 10:24:24,728 - ai_phycartist - INFO - Optional env var not set: TWILIO_ACCOUNT_SID
+2025-09-28 10:24:24,728 - ai_phycartist - INFO - Optional env var not set: TWILIO_AUTH_TOKEN
+2025-09-28 10:24:24,729 - ai_phycartist - INFO - Optional env var not set: TWILIO_FROM_PHONE
+2025-09-28 10:24:24,729 - ai_phycartist - INFO - Optional env var not set: SECRET_KEY
+2025-09-28 10:24:24,729 - ai_phycartist - INFO - Optional env var not set: API_KEY
+2025-09-28 10:24:28,300 - ai_phycartist - INFO - Loaded transformer pipeline distilbert-base-uncased-finetuned-sst-2-english
+2025-09-28 10:24:28,301 - ai_phycartist - INFO - Model load attempt at startup completed.
+2025-09-28 10:24:28,301 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-28 10:37:04,661 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-28 10:37:12,563 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-28 10:37:41,902 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-28 10:37:46,510 - ai_phycartist - INFO - Loaded HuggingFace transformer pipeline model.
+2025-09-28 10:37:46,564 - ai_phycartist - INFO - Analysis result - distress: 1.000, severity: critical
+2025-09-28 10:40:09,006 - ai_phycartist - INFO - Analysis result - distress: 0.992, severity: critical
+2025-09-28 10:40:43,956 - ai_phycartist - INFO - Analysis result - distress: 0.000, severity: low
+2025-09-28 10:44:19,920 - ai_phycartist - INFO - Analysis result - distress: 0.000, severity: low
+2025-09-28 10:44:25,713 - ai_phycartist - INFO - Analysis result - distress: 0.000, severity: low
+2025-09-28 10:44:26,783 - ai_phycartist - INFO - Analysis result - distress: 0.000, severity: low
+2025-09-28 10:44:27,694 - ai_phycartist - INFO - Analysis result - distress: 0.000, severity: low
+2025-09-28 10:44:28,467 - ai_phycartist - INFO - Analysis result - distress: 0.000, severity: low
+2025-09-28 10:44:30,152 - ai_phycartist - INFO - Analysis result - distress: 0.000, severity: low
+2025-09-28 10:45:30,132 - ai_phycartist - INFO - Analysis result - distress: 0.988, severity: critical
+2025-09-28 10:47:55,846 - ai_phycartist - INFO - Analysis result - distress: 0.990, severity: critical
+2025-09-28 10:48:02,496 - ai_phycartist - INFO - Analysis result - distress: 0.990, severity: critical
+2025-09-28 10:48:12,616 - ai_phycartist - INFO - Analysis result - distress: 0.990, severity: critical
+2025-09-28 10:54:11,607 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-28 10:54:20,399 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-28 10:54:39,652 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-28 10:54:51,435 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-28 10:54:56,597 - ai_phycartist - INFO - Loaded HuggingFace transformer pipeline model.
+2025-09-28 10:54:56,662 - ai_phycartist - INFO - Analysis result - distress: 0.000, severity: low
+2025-09-28 10:54:56,662 - ai_phycartist - INFO - Analysis result - distress: 0.000, severity: low
+2025-09-28 10:54:56,663 - ai_phycartist - INFO - Analysis result - distress: 0.000, severity: low
+2025-09-28 10:54:56,663 - ai_phycartist - INFO - Analysis result - distress: 0.000, severity: low
+2025-09-29 08:51:39,510 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-29 08:51:47,751 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-29 08:52:36,329 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-29 08:52:53,398 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-29 08:52:57,291 - ai_phycartist - INFO - Loaded HuggingFace transformer pipeline model.
+2025-09-29 08:52:57,603 - ai_phycartist - INFO - Analysis result - distress: 1.000, severity: critical
+2025-09-29 08:53:13,133 - ai_phycartist - INFO - Analysis result - distress: 0.000, severity: low
+2025-09-29 08:54:14,490 - ai_phycartist - INFO - Analysis result - distress: 0.002, severity: low
+2025-09-29 08:54:42,592 - ai_phycartist - INFO - Analysis result - distress: 0.988, severity: critical
+2025-09-29 13:39:40,798 - ai_phycartist - INFO - Analysis result - distress: 0.988, severity: critical
+2025-09-29 13:41:59,819 - ai_phycartist - INFO - Analysis result - distress: 0.001, severity: low
+2025-09-29 13:42:49,819 - ai_phycartist - INFO - Analysis result - distress: 0.996, severity: critical
+2025-09-29 13:46:29,844 - ai_phycartist - INFO - Analysis result - distress: 0.000, severity: low
+2025-09-29 13:46:50,407 - ai_phycartist - INFO - Analysis result - distress: 0.000, severity: low
+2025-09-29 13:47:02,114 - ai_phycartist - INFO - Analysis result - distress: 0.988, severity: critical
+2025-09-29 14:02:55,536 - ai_phycartist - INFO - Analysis result - distress: 0.988, severity: critical
+2025-09-29 15:18:34,480 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-29 15:18:42,655 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-29 15:22:54,450 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-29 15:23:02,362 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-29 15:37:21,610 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-09-29 15:37:29,892 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-10-03 14:34:39,685 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-10-03 14:34:49,563 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-10-03 14:36:24,468 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-08 18:52:39,183 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-08 18:52:47,183 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-08 18:53:00,336 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-08 18:53:18,905 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-08 18:53:37,285 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-08 18:59:02,977 - ai_phycartist - INFO - Loaded HuggingFace transformer pipeline model.
+2025-11-08 18:59:03,346 - ai_phycartist - INFO - Analysis result - distress: 0.000, severity: low
+2025-11-08 18:59:20,285 - ai_phycartist - INFO - Analysis result - distress: 1.000, severity: critical
+2025-11-08 19:01:00,335 - ai_phycartist - INFO - Analysis result - distress: 1.000, severity: critical
+2025-11-09 17:24:12,752 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-09 17:24:21,580 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-09 17:46:02,466 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-09 18:07:48,448 - ai_phycartist - INFO - Loaded pysentimiento analyzers
+2025-11-09 18:07:48,897 - ai_phycartist - INFO - Loaded Google Translator
+2025-11-09 18:07:49,571 - ai_phycartist - WARNING - Could not load translation model: Helsinki-NLP/opus-mt-ta-en is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'
+If this is a private repository, make sure to pass a token having permission to this repo either by logging in with `hf auth login` or by passing `token=<your_token>`
+2025-11-09 18:07:49,573 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-09 18:08:06,559 - ai_phycartist - INFO - Loaded pysentimiento analyzers
+2025-11-09 18:08:06,919 - ai_phycartist - INFO - Loaded Google Translator
+2025-11-09 18:08:07,293 - ai_phycartist - WARNING - Could not load translation model: Helsinki-NLP/opus-mt-ta-en is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'
+If this is a private repository, make sure to pass a token having permission to this repo either by logging in with `hf auth login` or by passing `token=<your_token>`
+2025-11-09 18:08:07,295 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-09 18:09:44,219 - ai_phycartist - WARNING - Crisis keyword detected: suicide
+2025-11-09 18:18:28,679 - ai_phycartist - INFO - Loaded pysentimiento analyzers
+2025-11-09 18:18:29,071 - ai_phycartist - INFO - Loaded Google Translator
+2025-11-09 18:18:29,536 - ai_phycartist - WARNING - Could not load translation model: Helsinki-NLP/opus-mt-ta-en is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'
+If this is a private repository, make sure to pass a token having permission to this repo either by logging in with `hf auth login` or by passing `token=<your_token>`
+2025-11-09 18:18:29,538 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-09 18:31:00,796 - ai_phycartist - INFO - Loaded pysentimiento analyzers
+2025-11-09 18:31:01,223 - ai_phycartist - INFO - Loaded Google Translator
+2025-11-09 18:31:01,652 - ai_phycartist - WARNING - Could not load translation model: Helsinki-NLP/opus-mt-ta-en is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'
+If this is a private repository, make sure to pass a token having permission to this repo either by logging in with `hf auth login` or by passing `token=<your_token>`
+2025-11-09 18:31:01,654 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-09 18:32:52,788 - ai_phycartist - INFO - Loaded pysentimiento analyzers
+2025-11-09 18:32:53,184 - ai_phycartist - INFO - Loaded Google Translator
+2025-11-09 18:32:53,443 - ai_phycartist - WARNING - Could not load translation model: Helsinki-NLP/opus-mt-ta-en is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'
+If this is a private repository, make sure to pass a token having permission to this repo either by logging in with `hf auth login` or by passing `token=<your_token>`
+2025-11-09 18:32:53,445 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-09 18:33:26,325 - ai_phycartist - INFO - Crisis detection for 'AM GOING TO SUCIDE': True
+2025-11-09 18:33:26,524 - ai_phycartist - WARNING - CRISIS OVERRIDE: Forcing negative sentiment and high severity for: AM GOING TO SUCIDE
+2025-11-09 18:33:43,287 - ai_phycartist - INFO - Loaded pysentimiento analyzers
+2025-11-09 18:33:43,648 - ai_phycartist - INFO - Loaded Google Translator
+2025-11-09 18:33:43,914 - ai_phycartist - WARNING - Could not load translation model: Helsinki-NLP/opus-mt-ta-en is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'
+If this is a private repository, make sure to pass a token having permission to this repo either by logging in with `hf auth login` or by passing `token=<your_token>`
+2025-11-09 18:33:43,916 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-09 18:37:28,142 - ai_phycartist - WARNING - Google Translate failed: 'coroutine' object has no attribute 'text'
+2025-11-09 18:37:44,616 - ai_phycartist - INFO - Loaded pysentimiento analyzers
+2025-11-09 18:37:45,003 - ai_phycartist - INFO - Loaded Google Translator
+2025-11-09 18:37:45,421 - ai_phycartist - WARNING - Could not load translation model: Helsinki-NLP/opus-mt-ta-en is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'
+If this is a private repository, make sure to pass a token having permission to this repo either by logging in with `hf auth login` or by passing `token=<your_token>`
+2025-11-09 18:37:45,423 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000
+2025-11-09 18:37:57,681 - ai_phycartist - INFO - Crisis detection for 'I think I am so tired': False
+2025-11-09 20:33:33,131 - ai_phycartist - INFO - Loaded pysentimiento analyzers
+2025-11-09 20:33:33,559 - ai_phycartist - INFO - Loaded Google Translator
+2025-11-09 20:33:34,022 - ai_phycartist - WARNING - Could not load translation model: Helsinki-NLP/opus-mt-ta-en is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'
+If this is a private repository, make sure to pass a token having permission to this repo either by logging in with `hf auth login` or by passing `token=<your_token>`
+2025-11-09 20:33:34,024 - ai_phycartist - INFO - Starting AI Phycartist backend on port 5000

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speech to Text Converter - MindCare AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: var(--text-primary);
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .header p {
+      opacity: 0.9;
+      font-size: 1.1rem;
+    }
+
+    .main-content {
+      padding: 2rem;
+    }
+
+    .speech-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .record-btn {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--success), #059669);
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      transition: all 0.3s;
+      box-shadow: var(--shadow);
+    }
+
+    .record-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(16, 185, 129, 0.4);
+    }
+
+    .record-btn.recording {
+      background: linear-gradient(135deg, var(--danger), #dc2626);
+      animation: pulse 1.5s infinite;
+    }
+
+    .record-btn.not-supported {
+      background: var(--text-secondary);
+      cursor: not-allowed;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .language-selector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .language-selector label {
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .language-selector select {
+      padding: 0.5rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .status-display {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .status-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .confidence-bar {
+      width: 200px;
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .confidence-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: 4px;
+      transition: width 0.3s;
+      width: 0%;
+    }
+
+    .text-output {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      min-height: 200px;
+    }
+
+    .text-output h3 {
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .interim-text {
+      color: var(--text-secondary);
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .final-text {
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--text-secondary);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #059669;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .feature-card {
+      background: #f8fafc;
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .feature-card h4 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .error-message {
+      background: #fef2f2;
+      color: var(--danger);
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid #fecaca;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .speech-controls {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .record-btn {
+        width: 100px;
+        height: 100px;
+        font-size: 2rem;
+      }
+      
+      .actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1><i class="fas fa-microphone"></i> Speech to Text Converter</h1>
+      <p>Advanced speech recognition for healthcare professionals</p>
+    </div>
+
+    <div class="main-content">
+      <div class="error-message" id="errorMessage"></div>
+
+      <div class="speech-controls">
+        <button class="record-btn" id="recordBtn" onclick="toggleRecording()">
+          <i class="fas fa-microphone"></i>
+        </button>
+        
+        <div class="language-selector">
+          <label for="languageSelect">Language:</label>
+          <select id="languageSelect" onchange="changeLanguage()">
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="ta-IN">Tamil (தமிழ்)</option>
+            <option value="es-ES">Spanish</option>
+            <option value="fr-FR">French</option>
+            <option value="de-DE">German</option>
+            <option value="it-IT">Italian</option>
+            <option value="pt-BR">Portuguese (Brazil)</option>
+            <option value="ru-RU">Russian</option>
+            <option value="ja-JP">Japanese</option>
+            <option value="ko-KR">Korean</option>
+            <option value="zh-CN">Chinese (Mandarin)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="status-display">
+        <div class="status-text" id="statusText">Click the microphone to start recording</div>
+        <div class="confidence-bar">
+          <div class="confidence-fill" id="confidenceFill"></div>
+        </div>
+      </div>
+
+      <div class="text-output">
+        <h3>Transcription Results</h3>
+        <div class="interim-text" id="interimText"></div>
+        <div class="final-text" id="finalText">Your speech will appear here...</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" onclick="copyText()">
+          <i class="fas fa-copy"></i> Copy Text
+        </button>
+        <button class="btn btn-secondary" onclick="clearText()">
+          <i class="fas fa-trash"></i> Clear
+        </button>
+        <button class="btn btn-success" onclick="downloadText()">
+          <i class="fas fa-download"></i> Download
+        </button>
+      </div>
+
+      <div class="features">
+        <div class="feature-card">
+          <h4><i class="fas fa-globe"></i> Multi-language Support</h4>
+          <p>Supports 11+ languages including English, Spanish, French, German, and more.</p>
+        </div>
+        <div class="feature-card">
+          <h4><i class="fas fa-chart-line"></i> Real-time Recognition</h4>
+          <p>See your speech converted to text in real-time with confidence scoring.</p>
+        </div>
+        <div class="feature-card">
+          <h4><i class="fas fa-shield-alt"></i> Privacy Focused</h4>
+          <p>All processing happens in your browser. No data is sent to external servers.</p>
+        </div>
+        <div class="feature-card">
+          <h4><i class="fas fa-file-export"></i> Export Options</h4>
+          <p>Copy to clipboard or download as text file for easy integration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/speech.js"></script>
+  <script>
+    let speechConverter = null;
+    let finalTranscript = '';
+    let interimTranscript = '';
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      initializeSpeechConverter();
+    });
+
+    function initializeSpeechConverter() {
+      speechConverter = new SpeechToText();
+      
+      // Set up callbacks
+      speechConverter.setOnResult(async (result) => {
+        if (result.isFinal) {
+          let transcript = result.transcript;
+          
+          // Check if Tamil is selected and translate
+          const selectedLang = document.getElementById('languageSelect').value;
+          if (selectedLang === 'ta-IN') {
+            document.getElementById('statusText').textContent = '🔄 Translating Tamil to English...';
+            
+            const translation = await speechConverter.translateTamilToEnglish(transcript);
+            if (translation.success) {
+              transcript = `[Tamil: ${translation.originalText}] → ${translation.translatedText}`;
+              document.getElementById('statusText').textContent = `✅ Translated using ${translation.method}`;
+            } else {
+              document.getElementById('statusText').textContent = '⚠️ Translation failed, showing original';
+            }
+          }
+          
+          finalTranscript += transcript + ' ';
+          document.getElementById('finalText').textContent = finalTranscript || 'Your speech will appear here...';
+          document.getElementById('interimText').textContent = '';
+          
+          // Update confidence
+          updateConfidence(result.confidence);
+        } else {
+          interimTranscript = result.transcript;
+          document.getElementById('interimText').textContent = interimTranscript;
+        }
+      });
+      
+      speechConverter.setOnError((error) => {
+        showError(error);
+        updateRecordButton();
+      });
+      
+      speechConverter.setOnStatusChange((status) => {
+        document.getElementById('statusText').textContent = status || 'Ready to record';
+      });
+      
+      // Update button based on support
+      updateRecordButton();
+    }
+
+    function toggleRecording() {
+      if (!speechConverter) return;
+      
+      const success = speechConverter.toggle();
+      updateRecordButton();
+      
+      if (speechConverter.getState().isListening) {
+        document.getElementById('statusText').textContent = 'Listening... Speak now';
+        hideError();
+      } else {
+        document.getElementById('statusText').textContent = 'Click the microphone to start recording';
+      }
+    }
+
+    function updateRecordButton() {
+      const btn = document.getElementById('recordBtn');
+      const icon = btn.querySelector('i');
+      
+      if (!speechConverter || !speechConverter.getState().isSupported) {
+        btn.classList.add('not-supported');
+        btn.title = 'Speech recognition not supported';
+        icon.className = 'fas fa-microphone-slash';
+        return;
+      }
+      
+      if (speechConverter.getState().isListening) {
+        btn.classList.add('recording');
+        btn.classList.remove('not-supported');
+        btn.title = 'Stop recording';
+        icon.className = 'fas fa-stop';
+      } else {
+        btn.classList.remove('recording', 'not-supported');
+        btn.title = 'Start recording';
+        icon.className = 'fas fa-microphone';
+      }
+    }
+
+    function changeLanguage() {
+      const lang = document.getElementById('languageSelect').value;
+      if (speechConverter) {
+        speechConverter.setLanguage(lang);
+        document.getElementById('statusText').textContent = `Language changed to ${lang}`;
+      }
+    }
+
+    function updateConfidence(confidence) {
+      const fill = document.getElementById('confidenceFill');
+      const percentage = Math.round(confidence * 100);
+      fill.style.width = percentage + '%';
+      
+      if (percentage > 80) {
+        fill.style.background = 'var(--success)';
+      } else if (percentage > 60) {
+        fill.style.background = 'var(--warning)';
+      } else {
+        fill.style.background = 'var(--danger)';
+      }
+    }
+
+    function copyText() {
+      const text = finalTranscript.trim();
+      if (!text) {
+        showError('No text to copy');
+        return;
+      }
+      
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById('statusText').textContent = 'Text copied to clipboard!';
+        setTimeout(() => {
+          document.getElementById('statusText').textContent = 'Ready to record';
+        }, 2000);
+      }).catch(() => {
+        showError('Failed to copy text');
+      });
+    }
+
+    function clearText() {
+      finalTranscript = '';
+      interimTranscript = '';
+      document.getElementById('finalText').textContent = 'Your speech will appear here...';
+      document.getElementById('interimText').textContent = '';
+      document.getElementById('confidenceFill').style.width = '0%';
+      document.getElementById('statusText').textContent = 'Text cleared';
+      hideError();
+    }
+
+    function downloadText() {
+      const text = finalTranscript.trim();
+      if (!text) {
+        showError('No text to download');
+        return;
+      }
+      
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `speech-transcript-${new Date().toISOString().split('T')[0]}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      document.getElementById('statusText').textContent = 'Text downloaded!';
+    }
+
+    function showError(message) {
+      const errorDiv = document.getElementById('errorMessage');
+      errorDiv.textContent = message;
+      errorDiv.style.display = 'block';
+    }
+
+    function hideError() {
+      document.getElementById('errorMessage').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
